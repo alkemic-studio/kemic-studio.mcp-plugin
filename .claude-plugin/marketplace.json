@@ -1,0 +1,16 @@
+{
+    "name": "kemic-studio",
+    "owner": {
+        "name": "Alkemic Studio"
+    },
+    "metadata": {
+        "description": "Kemic Studio plugins."
+    },
+    "plugins": [
+        {
+            "name": "kemic-studio",
+            "source": "./",
+            "description": "Kemic Studio MCP tools — read and edit your workspaces, scenes, stories, tag groups, compositions, gallery and image sets."
+        }
+    ]
+}

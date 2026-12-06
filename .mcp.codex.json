@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "kemic-studio": {
+            "type": "http",
+            "url": "https://ks-mcp.alkemic.studio/mcp"
+        }
+    }
+}
