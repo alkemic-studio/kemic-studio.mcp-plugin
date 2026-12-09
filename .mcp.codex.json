@@ -4,7 +4,7 @@
             "type": "http",
             "url": "https://ks-mcp.alkemic.studio/mcp"
         },
-        "kemic-studio-local": {
+        "kemic-studio-app": {
             "command": "C:\\Program Files\\KemicStudio\\KemicStudio.exe",
             "args": [
                 "--mcp",

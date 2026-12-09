@@ -9,7 +9,7 @@ If the Kemic Studio app is installed on the same PC, the plugin also connects Cl
 | Name | What | Needs |
 |---|---|---|
 | `kemic-studio` | Your Kemic Studio library (remote) | One login with your Kemic Studio account |
-| `kemic-studio-local` | The Kemic Studio app on this PC: engine status, models, generation queue, jobs, picture details, and the app's screen | The app installed in `C:\Program Files\KemicStudio` (Windows). No login |
+| `kemic-studio-app` | The Kemic Studio app on this PC: engine status, models, generation queue, jobs, picture details, and the app's screen | The app installed in `C:\Program Files\KemicStudio` (Windows). No login |
 
 ## Requirements
 
@@ -135,9 +135,9 @@ Ask in plain words, for example "create three scenes in this workspace".
 - **"Not logged in" or the server asks to log in again:** run the login step again (`/mcp → kemic-studio → Authenticate` in Claude Code, `codex mcp login kemic-studio` in Codex). This also happens after you disconnect the client under Connected AI.
 - **Logged in but no tools appear:** check that your plan includes MCP access, then reopen the client window.
 - **Every tool appears twice:** remove the old hand-made registration (see above).
-- **`kemic-studio-local` fails to connect:** the app is not installed in `C:\Program Files\KemicStudio`. The remote entry keeps working.
+- **`kemic-studio-app` fails to connect:** the app is not installed in `C:\Program Files\KemicStudio`. The remote entry keeps working.
 - **Screen tools are refused:** check that **AI가 화면을 보고 조작하도록 허용** in the app's **AI** settings is on.
 
 ## Version
 
-0.2.0
+0.2.1
