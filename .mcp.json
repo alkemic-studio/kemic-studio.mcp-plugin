@@ -3,6 +3,15 @@
         "kemic-studio": {
             "type": "http",
             "url": "https://ks-mcp.alkemic.studio/mcp"
+        },
+        "kemic-studio-local": {
+            "type": "stdio",
+            "command": "C:\\Program Files\\KemicStudio\\KemicStudio.exe",
+            "args": [
+                "--mcp",
+                "--tools",
+                "engine,screen"
+            ]
         }
     }
 }

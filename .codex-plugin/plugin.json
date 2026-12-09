@@ -1,7 +1,7 @@
 {
     "name": "kemic-studio",
-    "version": "0.1.0",
-    "description": "Kemic Studio MCP tools — read and edit your workspaces, scenes, stories, tag groups, compositions, gallery and image sets. Log in with your Kemic Studio account.",
+    "version": "0.2.0",
+    "description": "Kemic Studio MCP tools — read and edit your workspaces, scenes, stories, tag groups, compositions, gallery and image sets, and see and drive the Kemic Studio app on this PC (engine and screen). Log in with your Kemic Studio account.",
     "author": {
         "name": "Alkemic Studio"
     },

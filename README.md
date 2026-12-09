@@ -4,6 +4,13 @@
 
 The plugin connects Claude Code or Codex to one remote MCP server, `https://ks-mcp.alkemic.studio/mcp`, so the assistant can read and edit your workspaces, scenes, stories, tag groups, compositions, gallery and image sets. claude.ai can use the same server as a custom connector (see below).
 
+If the Kemic Studio app is installed on the same PC, the plugin also connects Claude Code or Codex to that app, so the assistant can check the generation engine and see and operate the app's screen. The plugin registers two MCP servers:
+
+| Name | What | Needs |
+|---|---|---|
+| `kemic-studio` | Your Kemic Studio library (remote) | One login with your Kemic Studio account |
+| `kemic-studio-local` | The Kemic Studio app on this PC: engine status, models, generation queue, jobs, picture details, and the app's screen | The app installed in `C:\Program Files\KemicStudio` (Windows). No login |
+
 ## Requirements
 
 - A Kemic Studio account on a plan that includes MCP access (currently Kemic Studio Pro). Without it you can still log in, but no tools appear.
@@ -58,6 +65,15 @@ A server added directly with `claude mcp add` or `codex mcp add` shows the same 
 
 Leave your other MCP settings and credential files alone.
 
+## The app on this PC (local entry)
+
+- The plugin starts `C:\Program Files\KemicStudio\KemicStudio.exe --mcp --tools engine,screen`. The app stays at that path across versions, so there is nothing to set up. On a PC where the app is installed in another folder, or without the app, the local entry does not connect; the remote entry still works. claude.ai uses the remote server only.
+- It brings only the tools the remote server does not have: the engine and generation tools, and the screen tools (`read_screen`, `capture_screen`, `open_screen`, `click`, `type`, `press_key`, `select`, `scroll`, `hover`, `wait_for`). Library tools appear once, from the remote entry.
+- The app does not need to be running. The tool list comes straight from the app; the first tool call attaches to the running app or starts it. A screen tool opens the app window if it is closed or minimized, without taking focus.
+- Screen tools follow the app's **AI** setting **AI가 화면을 보고 조작하도록 허용** (allow AI to see and operate the screen; on by default). While the AI works, the app shows a banner with a Stop button. Screenshots carry the app's pictures and prompts as they appear on screen, and they go to your AI provider like the rest of the conversation.
+- The screen tools need app 0.10.4 or later. An app older than the `--tools` option ignores it and offers all its tools, so every library tool appears twice; update the app.
+- If you earlier used the app's **AI 클라이언트에 연결** (connect to AI clients) setting, remove the `kemic-studio` entry it registered (see "If you registered the server by hand before"). It offers every tool, so the library tools would appear twice.
+
 ## Update and uninstall
 
 Commands as of Claude Code 2.1.337 and Codex CLI 0.169.0.
@@ -97,11 +113,14 @@ Uninstalling the plugin does not revoke the access you granted. To revoke it, di
 - List gallery files, edit their details and move them to the trash
 - View and change your Kemic Studio settings
 
+- (local entry) Check the engine status, models, generation queue, jobs and picture details of the app on this PC
+- (local entry) See the app's screen as text or a screenshot, and click, type, select and scroll in it
+
 Ask in plain words, for example "create three scenes in this workspace".
 
 ## What it can't do
 
-- Generate images or run the engine. Those tools live in the Kemic Studio app's local MCP and are connected from the app's **AI** settings on a PC where the app is installed.
+- Start generation through an engine tool. The engine tools only read status, the queue and jobs; through the screen tools the assistant presses the app's own buttons, as you would.
 - Delete anything without your confirmation. See below.
 
 ## Security and privacy
@@ -116,7 +135,9 @@ Ask in plain words, for example "create three scenes in this workspace".
 - **"Not logged in" or the server asks to log in again:** run the login step again (`/mcp → kemic-studio → Authenticate` in Claude Code, `codex mcp login kemic-studio` in Codex). This also happens after you disconnect the client under Connected AI.
 - **Logged in but no tools appear:** check that your plan includes MCP access, then reopen the client window.
 - **Every tool appears twice:** remove the old hand-made registration (see above).
+- **`kemic-studio-local` fails to connect:** the app is not installed in `C:\Program Files\KemicStudio`. The remote entry keeps working.
+- **Screen tools are refused:** check that **AI가 화면을 보고 조작하도록 허용** in the app's **AI** settings is on.
 
 ## Version
 
-0.1.0
+0.2.0
